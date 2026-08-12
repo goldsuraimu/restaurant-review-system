@@ -31,6 +31,7 @@ function ratingByType(type) {
 }
 
 module.exports = async function (prisma) {
+  await prisma.restaurantStats.deleteMany()
   await prisma.review.deleteMany()
 
   const users = await prisma.user.findMany({ where: { role: 'user' } })
@@ -82,17 +83,18 @@ module.exports = async function (prisma) {
       ratingSum += rating
     }
 
-    if (selected.length > 0) {
-      await prisma.restaurant.update({
-        where: { uuid: restaurant.uuid },
-        data: {
-          rating: Number((ratingSum / selected.length).toFixed(1)),
-          ratingSum,
-          reviewCount: selected.length,
-          ratingCount: selected.length,
-        },
-      })
-    }
+    await prisma.restaurantStats.create({
+      data: {
+        restaurantId: restaurant.id,
+        rating:
+          selected.length > 0
+            ? Number((ratingSum / selected.length).toFixed(1))
+            : null,
+        ratingSum,
+        reviewCount: selected.length,
+        ratingCount: selected.length,
+      },
+    })
   }
 
   console.log('✅ Reviews seeded (KPI ready)')
