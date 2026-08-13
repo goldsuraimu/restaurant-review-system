@@ -1,15 +1,9 @@
 import type { AxiosPromise } from 'axios'
-import { handleError } from '@/api/error/handlers/handleError'
-import type { ApiError } from '@/types'
 
-function isApiError(err: unknown): err is ApiError {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'message' in err &&
-    typeof (err as any).message === 'string'
-  )
-}
+import { handleError } from '@/api/error/handlers/handleError'
+import { isApiError } from '@/utils/type-guards'
+
+import type { ApiError } from '@/types'
 
 export async function safeApi<T>(
   apiCall: AxiosPromise<T>
@@ -24,10 +18,12 @@ export async function safeApi<T>(
 
     // 其他錯誤
     const apiErr = isApiError(err) ? err : handleError(err)
-    console.error('API Error:', apiErr)
+
     if (import.meta.env.DEV) {
-      console.error(apiErr.debugMessage || apiErr.message, {
-        requestId: apiErr.requestId
+      console.error('API Error:', {
+        ...apiErr,
+        debugMessage: apiErr.debugMessage,
+        requestId: apiErr.requestId,
       })
     }
 

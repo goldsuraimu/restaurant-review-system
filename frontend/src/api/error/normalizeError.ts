@@ -1,4 +1,7 @@
 import axios from 'axios'
+
+import { isApiError } from '@/utils/type-guards'
+
 import type { ApiError } from '@/types'
 
 
@@ -10,6 +13,11 @@ interface BackendErrorResponse {
 
 
 export function normalizeAxiosError(error: unknown): ApiError {
+
+  if (isApiError(error)) {
+    return error
+  }
+
   if (!axios.isAxiosError(error)) {
     return {
       type: 'CLIENT_ERROR',
@@ -17,11 +25,9 @@ export function normalizeAxiosError(error: unknown): ApiError {
       debugMessage: String(error),
     }
   }
-
+  
   const res = error.response
-  const requestId = 
-    res?.headers?.['x-request-id'] ||
-    res?.headers?.['X-Request-Id']
+  const requestId = res?.data?.requestId 
 
   // 有 response
   if (res) {

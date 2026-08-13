@@ -1,4 +1,7 @@
 import type { AxiosInstance, AxiosError, AxiosRequestConfig } from 'axios';
+
+import { refreshTokenApi } from '@/api/auth/refresh.api';
+
 import type { ApiError } from '@/types';
 
 let isRefreshing = false;
@@ -24,10 +27,6 @@ export function setupRefreshInterceptor(api: AxiosInstance) {
       if (!res || (data?.code !== 'TOKEN_EXPIRED' && data?.code !== 'NO_TOKEN')) {
         return Promise.reject(error);
       }
-      /* ========= refresh 自己失敗，禁止再 refresh ========= */
-      if (originalRequest.url?.includes('/api/auth/refresh-token')) {
-        return Promise.reject(error);
-      }
       /* ========= retry 保護（防止無限循環） ========= */
       if (originalRequest._retry) {
         return Promise.reject(error);
@@ -39,7 +38,7 @@ export function setupRefreshInterceptor(api: AxiosInstance) {
         isRefreshing = true;
 
         try {
-          await api.post('/api/auth/refresh-token');
+          await refreshTokenApi();
 
           /* refresh 成功 → 重試 queue 中「各自的 request」 */
           queue.forEach(({ request, resolve }) => {

@@ -1,16 +1,11 @@
 import axios from 'axios'
 import type { AxiosPromise } from 'axios'
+
 import { handleError } from '@/api/error/handlers/handleError'
+import { isApiError } from '@/utils/type-guards'
+
 import type { ApiError } from '@/types'
 
-function isApiError(err: unknown): err is ApiError {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'message' in err &&
-    typeof (err as any).message === 'string'
-  )
-}
 
 export async function safeApiCancelable<T>(
   apiCall: AxiosPromise<T>

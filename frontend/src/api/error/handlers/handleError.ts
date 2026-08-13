@@ -1,4 +1,7 @@
 import axios from 'axios';
+
+import { isApiError } from '@/utils/type-guards'
+
 import type { ApiError } from '@/types';
 
 export function handleError(err: unknown): ApiError {
@@ -31,14 +34,5 @@ export function handleError(err: unknown): ApiError {
     message: '發生未知錯誤，請稍後再試',
     debugMessage: String(err),
   };
-}
-
-function isApiError(err: unknown): err is ApiError {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'type' in err &&
-    'message' in err
-  );
 }
 
