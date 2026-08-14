@@ -1,0 +1,16 @@
+{
+  "name": "restaurant-review-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "docker compose --env-file .env.development up --build -d",
+    "dev:down": "docker compose --env-file .env.development down",
+    "dev:stop": "docker compose --env-file .env.development stop",
+    "dev:start": "docker compose --env-file .env.development start",
+    "dev:restart": "docker compose --env-file .env.development restart",
+    "dev:logs": "docker compose --env-file .env.development logs -f",
+    "db:init": "docker compose --env-file .env.development exec backend npm run db:dev",
+    "db:generate": "docker compose --env-file .env.development exec backend npm run db:generate",
+    "db:studio": "docker compose --env-file .env.development exec backend npx prisma studio"
+  }
+}
