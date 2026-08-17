@@ -9,9 +9,8 @@
 * 業者（Owner）
 * 管理員（Admin）
 
-未登入訪客可瀏覽餐廳資訊、評分與評論內容；一般使用者可發表評論與評分、上傳評論圖片及管理個人資料；業者可建立與管理餐廳、回覆評論並查看營運數據；管理員則負責審核餐廳上架申請。
+未登入訪客可瀏覽餐廳資訊、評分與評論內容；一般使用者可發表評論與評分、上傳評論圖片及管理個人資料；業者可建立與管理餐廳、提交審核、回覆評論並查看營運數據；管理員則負責審核餐廳上架申請。
 
----
 
 # Demo
 
@@ -23,7 +22,6 @@ https://restaurant-review-system-eta.vercel.app/
 
 https://restaurant-review-api-3ali.onrender.com/
 
----
 
 ## Demo Accounts
 
@@ -45,8 +43,6 @@ https://restaurant-review-api-3ali.onrender.com/
 
 密碼：12345678
 
----
-
 
 ## Demo Data 說明
 
@@ -56,9 +52,10 @@ https://restaurant-review-api-3ali.onrender.com/
 部分餐廳名稱可能參考真實店家，
 但不代表實際合作或真實營運資訊。
 
----
 
 # 系統架構
+
+## Production
 
 ```mermaid
 flowchart LR
@@ -90,7 +87,22 @@ flowchart LR
     Backend --> Cloudinary
 ```
 
----
+## Local Development
+
+```mermaid
+flowchart LR
+    Developer[Developer]
+
+    subgraph Docker Compose
+        Frontend[Frontend Container<br/>Vue 3 + Vite + TypeScript]
+        Backend[Backend Container<br/>Express + TypeScript]
+        DB[(PostgreSQL 18 Container)]
+    end
+
+    Developer --> Frontend
+    Frontend  --> Backend
+    Backend --> DB
+```
 
 # 資料庫 ERD
 
@@ -99,7 +111,6 @@ flowchart LR
 
 ![ERD](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782969791/database_ERD.png)
 
----
 
 # 系統截圖
 
@@ -111,7 +122,6 @@ flowchart LR
 
 ![首頁](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782370231/home.png)
 
----
 
 ## 餐廳詳細頁
 
@@ -122,7 +132,6 @@ flowchart LR
 
 ![餐廳詳細頁](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782370268/restaurant_detail_page.png)
 
----
 
 ## 業者 Dashboard
 
@@ -132,7 +141,6 @@ flowchart LR
 
 ![業者 Dashboard](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782369390/owner_dashboard.jpg)
 
----
 
 ## 業者餐廳評分詳情頁
 
@@ -141,19 +149,16 @@ flowchart LR
 
 ![餐廳評分詳情](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782369516/restaurant_rating_list.jpg)
 
----
 
 ## 餐廳建立與送審
 
 ![建立餐廳](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782369825/create_restaurant_submit.jpg)
 
----
 
 ## 餐廳評論管理
 
 ![評論管理](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782369860/restaurant_review_management.jpg)
 
----
 
 ## 管理員 Dashboard
 
@@ -161,13 +166,11 @@ flowchart LR
 
 ![管理員 Dashboard](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782369913/admin_main_dashboard.png)
 
----
 
 ## 管理員審核頁
 
 ![管理員審核](https://res.cloudinary.com/dl3krnjnd/image/upload/f_auto,q_auto/v1782369770/admin_review_page.png)
 
----
 
 # 功能介紹
 
@@ -175,6 +178,8 @@ flowchart LR
 
 ### 可使用功能
 
+* 註冊
+* 登入
 * 瀏覽餐廳列表
 * 查看餐廳詳細資訊
 * 查看餐廳評分
@@ -189,15 +194,11 @@ flowchart LR
 * 編輯評論
 * 刪除評論
 
----
 
 ## 一般使用者（User）
 
-### 帳號功能
+### 個人資料
 
-* 註冊
-* 登入
-* 登出
 * 編輯個人資料
 
 ### 評論功能
@@ -215,7 +216,6 @@ flowchart LR
 
 每位使用者對同一間餐廳只能評論一次
 
----
 
 ## 業者（Owner）
 
@@ -237,15 +237,14 @@ flowchart LR
 
 ### 圖表
 
-#### 近 7 天評論趨勢
+* **近 7 天評論趨勢**
 
-顯示每日評論數變化。
+  顯示每日評論數變化。
 
-#### 餐廳評分排行（Top 5）
+* **餐廳評分排行（Top 5）**
 
-採用 Bayesian Rating 排名。
+  採用 Bayesian Rating 排名。
 
----
 
 ### 我的餐廳
 
@@ -259,7 +258,6 @@ flowchart LR
 * 下架餐廳
 * 管理評論
 
----
 
 ### 餐廳評論管理
 
@@ -272,7 +270,6 @@ flowchart LR
 * 編輯回覆
 * 刪除回覆
 
----
 
 ## 管理員（Admin）
 
@@ -282,7 +279,6 @@ flowchart LR
 
 * 待審核餐廳數量
 
----
 
 ### 餐廳審核
 
@@ -293,7 +289,6 @@ flowchart LR
 * 拒絕審核
 * 填寫退件原因
 
----
 
 # 餐廳審核流程
 
@@ -341,9 +336,82 @@ flowchart TD
     H --> G
 ```
 
----
 
-# Bayesian Rating
+# Authentication & Security
+
+## JWT Authentication
+
+* Access Token：15 分鐘
+* Refresh Token：7 天
+* Refresh Token Rotation
+
+
+## Cookie Security
+
+使用：
+
+* HttpOnly Cookie：避免前端 JavaScript 直接存取 Token
+* Secure Cookie：僅透過 HTTPS 傳送 Cookie
+
+
+## RBAC
+
+Role Based Access Control
+
+依據登入狀態與角色提供不同權限：
+
+* Guest（未登入）
+* User
+* Owner
+* Admin
+
+前後端皆進行權限驗證：
+
+* 前端：Router Guard，控制頁面導航
+* 後端：Authorization Middleware，驗證實際 API 存取權限
+
+
+# 圖片管理
+
+使用 Cloudinary 作為圖片儲存服務。
+
+支援：
+
+* 餐廳封面圖片
+* 餐廳展示圖片
+* 菜單圖片
+* 評論圖片
+
+## 動態圖片轉換
+
+前端根據 Cloudinary Public ID 動態產生不同尺寸圖片：
+
+* Thumbnail
+* Cover
+* Viewer
+
+根據不同使用情境提供適合的圖片尺寸，
+降低圖片流量並提升載入速度。
+
+
+## Lightbox 預載入
+
+燈箱元件會預先載入圖片。
+
+改善切換圖片時的等待時間。
+
+
+# 技術亮點
+
+## Draft / Publish 架構
+
+餐廳修改不直接影響已上線資料。
+
+所有修改會先建立 Draft。
+
+審核通過後才同步至正式資料。
+
+## Bayesian Rating
 
 業者後台的餐廳排行採用 Bayesian Rating。
 
@@ -366,102 +434,7 @@ WR = (v / (v + m)) × R + (m / (v + m)) × C
 | m  | 最低評論門檻 |
 | C  | 全站平均評分 |
 
----
 
-# Authentication & Security
-
-## JWT Authentication
-
-* Access Token：15 分鐘
-* Refresh Token：7 天
-* Refresh Token Rotation
-
----
-
-## Cookie Security
-
-使用：
-
-* HttpOnly Cookie
-* Secure Cookie
-
-避免前端 JavaScript 存取 Token。
-
----
-
-## RBAC
-
-Role Based Access Control
-
-依據登入狀態與角色提供不同權限：
-
-* Guest（未登入）
-* User
-* Owner
-* Admin
-
-前後端皆進行權限驗證：
-
-* 前端 Router Guard
-* 後端 Authorization Middleware
-
----
-
-# 圖片管理
-
-使用 Cloudinary 作為圖片儲存服務。
-
-支援：
-
-* 餐廳封面圖片
-* 餐廳展示圖片
-* 菜單圖片
-* 評論圖片
-
----
-
-## 動態圖片轉換
-
-前端根據 Cloudinary Public ID 動態產生不同尺寸圖片：
-
-* Thumbnail
-* Cover
-* Viewer
-
-降低圖片流量並提升載入速度。
-
----
-
-## Lightbox 預載入
-
-燈箱元件會預先載入圖片。
-
-改善切換圖片時的等待時間。
-
----
-
-# 技術亮點
-
-## Draft / Publish 架構
-
-餐廳修改不直接影響已上線資料。
-
-所有修改會先建立 Draft。
-
-審核通過後才同步至正式資料。
-
----
-
-## Review Reply System
-
-業者可回覆評論。
-
-並可：
-
-* 編輯回覆
-* 刪除回覆
-
----
 
 ## Dashboard Analytics
 
@@ -472,15 +445,6 @@ Role Based Access Control
 * 評分排行
 * 回覆效率分析
 
----
-
-## Dynamic Image Delivery
-
-Cloudinary Public ID + Dynamic Transformation
-
-支援不同情境下的最佳圖片尺寸。
-
----
 
 # 技術棧
 
@@ -498,39 +462,30 @@ Cloudinary Public ID + Dynamic Transformation
 * Vue Toastify
 * Vitest
 
----
 
-## Backend
+## Backend & Database
 
-* Node.js
+* Node.js 22
 * Express
 * TypeScript
 * Prisma ORM
-* PostgreSQL
+* PostgreSQL 18 (Local)
+* Neon PostgreSQL (Production)
 * JWT
 * Cookie Parser
 * Cloudinary
 * Winston
 
----
-
-## Database
-
-* PostgreSQL
-* Neon
-
----
 
 ## Deployment
 
-* Vercel
-* Render
-* Neon
-* Cloudinary
+* Frontend：Vercel
+* Backend：Render
+* Database：Neon
+* Storage：Cloudinary
 
----
 
-# 本機安裝
+# 本機開發
 
 ## Clone
 
@@ -540,41 +495,167 @@ git clone https://github.com/goldsuraimu/restaurant-review-system.git
 cd restaurant-review-system
 ```
 
----
 
-## Frontend
+## Docker 開發環境
+
+
+本專案使用 Docker Compose 建立本機開發環境，包含：
+
+* Frontend：Vue 3 + Vite + TypeScript
+* Backend：Express + TypeScript
+* Database：PostgreSQL 18
+
+Frontend 與 Backend 使用 Docker volume 掛載原始碼，支援開發期間的 Hot Reload。
+
+PostgreSQL 使用 named volume 持久化資料庫資料。
+
+
+### 環境變數
+
+專案根目錄建立：
+
+```text
+.env.development
+```
+
+可參考：
+
+```text
+.env.development.example
+```
+
+Backend 與 Frontend 則分別使用：
+
+```text
+backend/.env.development
+frontend/.env.development
+```
+
+
+### 啟動 Docker 開發環境
+
+在專案根目錄執行：
 
 ```bash
-cd frontend
-
-npm install
-
 npm run dev
 ```
 
----
+此指令會使用：
 
-## Backend
+```text
+.env.development
+```
+
+作為 Docker Compose 的環境變數來源，
+並建立或重新建置需要的 Docker image。
+
+此指令會使用 Docker Compose 啟動：
+
+* Frontend
+* Backend
+* PostgreSQL
+
+Frontend：
+
+```text
+http://localhost:5173
+```
+
+Backend：
+
+```text
+http://localhost:3000
+```
+
+
+### 關閉 Docker 開發環境
 
 ```bash
-cd backend
+npm run dev:down
+```
 
-npm install
+此指令會停止並移除：
 
+* Frontend container
+* Backend container
+* PostgreSQL container
+* Compose network
+
+Docker volume 預設會保留。
+
+
+### 停止 Docker 容器
+
+```bash
+npm run dev:stop
+```
+
+僅停止目前執行中的 containers，不移除 containers。
+
+
+### 啟動已停止的 Docker 容器
+
+```bash
+npm run dev:start
+```
+
+
+### 重啟 Docker 容器
+
+```bash
+npm run dev:restart
+```
+
+
+### 查看 Docker Logs
+
+```bash
+npm run dev:logs
+```
+
+
+### Prisma Migration
+
+Backend container 啟動時會自動執行 npm run db:dev。
+
+完成 Prisma migration 後才會啟動 Backend development server。
+
+若 Migration 發生問題，或需要手動重新執行 Migration，
+
+可以使用：
+
+```bash
+npm run db:init
+```
+
+此指令會在執行中的 Backend container 內再次執行 npm run db:dev。
+
+
+### 產生 Prisma Client
+
+```bash
 npm run db:generate
-
-npm run db:dev
-
-npm run seed:dev
-
-npm run dev
 ```
 
----
+### 開啟 Prisma Studio
 
-# Environment Variables
+```bash
+npm run db:studio
+```
 
-## Backend
+
+## 非 Docker 本機開發
+
+若不使用 Docker，也可以分別在 Frontend 與 Backend 目錄執行 npm 指令。
+
+### 環境需求
+
+* Node.js 22
+* PostgreSQL 18
+
+### 1. 配置環境變數
+
+**後端 (Backend)**
 
 建立：
 
@@ -590,9 +671,8 @@ npm run dev
 .env.production.example
 ```
 
----
 
-## Frontend
+**前端 (Frontend)**
 
 建立：
 
@@ -603,9 +683,36 @@ npm run dev
 
 可參考專案中的 example 檔案。
 
----
 
-# Seed 注意事項
+### 2. 啟動前端 (Frontend)
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+
+### 3. 啟動後端 (Backend)
+
+```bash
+cd backend
+
+npm install
+
+npm run db:generate
+
+npm run db:dev
+
+npm run seed:dev
+
+npm run dev
+```
+
+
+# Seed Notes
 
 本專案 Seed 使用 Cloudinary Public ID。
 
@@ -615,14 +722,12 @@ Seed 並非純資料庫 Seed。
 
 還需要於 Cloudinary 建立對應圖片資源。
 
----
 
 若未建立對應圖片：
 
 * 資料仍可正常建立
 * 圖片將無法顯示
 
----
 
 詳細格式請參考：
 
@@ -630,7 +735,42 @@ Seed 並非純資料庫 Seed。
 backend/src/db/seeds/
 ```
 
----
+# Deployment Notes
+
+本專案部署於免費方案：
+
+* Vercel
+* Render
+* Neon PostgreSQL
+
+
+因此首次請求可能出現：
+
+```text
+5 ~ 30 秒冷啟動時間
+```
+
+屬於免費方案正常現象。
+
+# Authentication Notes
+
+由於：
+
+Frontend 與 Backend 部署於不同 origin，
+
+因此 Cookie 設定採用：
+
+```text
+SameSite=None
+Secure=true
+```
+
+以支援跨站驗證。
+
+
+若未來前後端部署於相同 site，
+可重新評估 SameSite 設定，
+並在不影響驗證需求的情況下採用更嚴格的設定。
 
 # Testing
 
@@ -646,73 +786,6 @@ Vitest
 * Rating Tooltip Logic
 * Star Rating Display Logic
 
----
-
-# Deployment Notes
-
-本專案部署於免費方案：
-
-* Vercel
-* Render
-* Neon PostgreSQL
-
----
-
-因此首次請求可能出現：
-
-```text
-5 ~ 30 秒冷啟動時間
-```
-
-屬於免費方案正常現象。
-
----
-
-# Authentication Notes
-
-由於：
-
-* Frontend 部署於 Vercel
-* Backend 部署於 Render
-
-屬於跨網域部署。
-
-因此 Cookie 設定採用：
-
-```text
-SameSite=None
-Secure=true
-```
-
-以支援跨站驗證。
-
----
-
-若未來部署於相同主網域：
-
-例如：
-
-```text
-app.example.com
-api.example.com
-```
-
-則可考慮改為：
-
-```text
-SameSite=Lax
-```
-
-或：
-
-```text
-SameSite=Strict
-```
-
-進一步提升安全性。
-
----
-
 # 已知簡化項目
 
 為聚焦於餐廳評論與審核流程設計，
@@ -723,15 +796,6 @@ SameSite=Strict
 * 手機簡訊驗證
 * OAuth 第三方登入
 
----
-
-註冊時驗證：
-
-* Email 格式
-* Username 唯一性
-* Email 唯一性
-
----
 
 # 未來規劃
 
@@ -742,7 +806,6 @@ SameSite=Strict
 * 通知中心
 * 更多 Dashboard 指標
 
----
 
 # 備註
 
