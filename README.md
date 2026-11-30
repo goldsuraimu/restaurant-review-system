@@ -797,16 +797,6 @@ Vitest
 * OAuth 第三方登入
 
 
-# 未來規劃
-
-* Email 驗證
-* OAuth Login（Google）
-* 收藏餐廳
-* 餐廳標籤系統
-* 通知中心
-* 更多 Dashboard 指標
-
-
 # 備註
 
 本專案為個人作品集展示用途。
