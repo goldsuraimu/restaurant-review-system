@@ -22,6 +22,7 @@ https://restaurant-review-system-eta.vercel.app/
 
 https://restaurant-review-api-3ali.onrender.com/
 
+** 連線提醒**：本專案後端與資料庫部署於免費方案（Render + Neon），若伺服器處於休眠狀態，**首次請求／登入約需等待 5～30 秒喚醒（Cold Start）**，請稍候片刻即可正常操作。
 
 ## Demo Accounts
 
