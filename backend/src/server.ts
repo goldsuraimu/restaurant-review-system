@@ -37,6 +37,14 @@ app.use(cors(corsOptions));
 app.use(cookieParser());
 app.use(attachRequestId);
 
+// 健康檢查路由
+app.get('/', (_, res) => {
+  res.status(200).json({
+    status: 'ok',
+    message: 'Restaurant Review API is running',
+  });
+});
+
 // 路由
 app.use('/api/auth', AuthRouter);
 app.use('/api/users', usersRouter);
