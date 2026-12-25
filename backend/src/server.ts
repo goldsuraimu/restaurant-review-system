@@ -50,7 +50,7 @@ app.use('/api/auth', AuthRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/restaurants', restaurantsRouter);
 app.use('/api/owner', ownerRouter);
-app.use('/admin', AdminRouter);
+app.use('/api/admin', AdminRouter);
 app.use('/api/upload', uploadRoutes)
 app.use('/api/utils', utilsRoutes)
 

@@ -6,7 +6,7 @@ import * as dashboardController
 const router: Router = Router()
 
 /**
- * GET /admin/dashboard/summary
+ * GET /api/admin/dashboard/summary
  * 取得管理員 dashboard 摘要
  */
 router.get(

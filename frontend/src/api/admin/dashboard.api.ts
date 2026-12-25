@@ -6,7 +6,7 @@ import type {
 
 export function fetchAdminDashboardSummary() {
   return request<AdminDashboardSummaryApiResponse>({
-    url: '/admin/dashboard/summary',
+    url: '/api/admin/dashboard/summary',
     method: 'GET',
   })
 }

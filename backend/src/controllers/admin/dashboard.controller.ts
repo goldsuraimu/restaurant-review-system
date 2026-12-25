@@ -8,7 +8,7 @@ import type {
 } from 'express'
 
 /**
- * GET /admin/dashboard/summary
+ * GET /api/admin/dashboard/summary
  * 取得 dashboard 摘要資訊
  */
 export async function getDashboardSummary(

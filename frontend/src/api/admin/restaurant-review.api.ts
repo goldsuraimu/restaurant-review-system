@@ -10,7 +10,7 @@ import type {
 
 export function fetchPendingRestaurants(query: AdminRestaurantListQuery) {
   return request<AdminRestaurantListApiResponse>({
-    url: `/admin/restaurants/pending`,
+    url: `/api/admin/restaurants/pending`,
     method: 'GET',
     params: query,
   })
@@ -18,7 +18,7 @@ export function fetchPendingRestaurants(query: AdminRestaurantListQuery) {
 
 export function fetchRestaurantDetail(uuid: string) {
   return request<RestaurantDetailApiResponse>({
-    url: `/admin/restaurants/${uuid}`,
+    url: `/api/admin/restaurants/${uuid}`,
     method: 'GET',
   })
 }
@@ -27,7 +27,7 @@ export function approveRestaurant(
   restaurantUuid: string,
 ) {
   return request<void>({
-    url: `/admin/restaurants/${restaurantUuid}/approve`,
+    url: `/api/admin/restaurants/${restaurantUuid}/approve`,
     method: 'PATCH',
   })
 }
@@ -37,7 +37,7 @@ export function rejectRestaurant(
   reason: string
 ) {
   return request<void>({
-    url: `/admin/restaurants/${restaurantUuid}/reject`,
+    url: `/api/admin/restaurants/${restaurantUuid}/reject`,
     method: 'PATCH',
     data: { reason }
   })

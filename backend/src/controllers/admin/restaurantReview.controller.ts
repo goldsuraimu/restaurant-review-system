@@ -10,7 +10,7 @@ import {
 import type { Request, Response, NextFunction } from 'express'
 
 /**
- * GET /admin/restaurants/pending
+ * GET /api/admin/restaurants/pending
  * 取得待審核餐廳
  */
 export async function getPendingRestaurants(
@@ -38,7 +38,7 @@ export async function getPendingRestaurants(
 }
 
 /**
- * GET /admin/restaurants/:uuid
+ * GET /api/admin/restaurants/:uuid
  * 取得餐廳詳細資訊
  * 供審核使用
  */
@@ -59,7 +59,7 @@ export async function getRestaurantDetail(
 }
 
 /**
- * PATCH /admin/restaurants/:uuid/approve
+ * PATCH /api/admin/restaurants/:uuid/approve
  * 通過餐廳
  */
 export async function approveRestaurant(
@@ -79,7 +79,7 @@ export async function approveRestaurant(
 }
 
 /**
- * PATCH /admin/restaurants/:uuid/reject
+ * PATCH /api/admin/restaurants/:uuid/reject
  * 拒絕餐廳
  */
 export async function rejectRestaurant(
