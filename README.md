@@ -65,15 +65,17 @@ flowchart LR
     Owner[Owner]
     Admin[Admin]
 
-    subgraph 前端
+    subgraph Vercel
         Frontend[Vue 3 Frontend]
+        Proxy[Reverse Proxy]
+        Frontend --> Proxy
     end
 
-    subgraph 後端
+    subgraph Render
         Backend[Express API]
     end
 
-    subgraph 外部服務 & 資料庫
+    subgraph 外部服務與資料庫
         DB[(Neon PostgreSQL)]
         Cloudinary[Cloudinary]
     end
@@ -83,7 +85,7 @@ flowchart LR
     Owner --> Frontend
     Admin --> Frontend
 
-    Frontend -- REST API --> Backend
+    Proxy --> Backend
     Backend --> DB
     Backend --> Cloudinary
 ```
@@ -351,8 +353,13 @@ flowchart TD
 
 使用：
 
-* HttpOnly Cookie：避免前端 JavaScript 直接存取 Token
-* Secure Cookie：僅透過 HTTPS 傳送 Cookie
+* HttpOnly Cookie：避免前端 JavaScript 直接存取 Token。
+* Secure Cookie：僅透過 HTTPS 傳送 Cookie。
+* SameSite=Lax：Access Token。
+* SameSite=Strict：Refresh Token。
+
+前後端透過 Vercel Reverse Proxy 使用同源 API 請求，
+降低跨站 Cookie 傳送受到瀏覽器限制的問題。
 
 
 ## RBAC
@@ -444,6 +451,14 @@ WR = (v / (v + m)) × R + (m / (v + m)) × C
 * 評論趨勢
 * 評分排行
 * 回覆效率分析
+
+## Reverse Proxy
+
+前後端分別部署於 Vercel 與 Render，
+透過 Vercel Rewrites 建立 Reverse Proxy，
+讓瀏覽器透過相同 Origin 存取前端與 API。
+
+降低跨站 Cookie 傳送受到瀏覽器限制的問題。
 
 
 # 技術棧
@@ -743,6 +758,10 @@ backend/src/db/seeds/
 * Render
 * Neon PostgreSQL
 
+Frontend 使用 Vercel Rewrites 將 `/api/*` 請求轉發至 Render Backend。
+
+前端使用相對路徑呼叫 API，
+本機開發則透過環境變數設定 Backend API URL。
 
 因此首次請求可能出現：
 
@@ -751,26 +770,6 @@ backend/src/db/seeds/
 ```
 
 屬於免費方案正常現象。
-
-# Authentication Notes
-
-由於：
-
-Frontend 與 Backend 部署於不同 origin，
-
-因此 Cookie 設定採用：
-
-```text
-SameSite=None
-Secure=true
-```
-
-以支援跨站驗證。
-
-
-若未來前後端部署於相同 site，
-可重新評估 SameSite 設定，
-並在不影響驗證需求的情況下採用更嚴格的設定。
 
 # Testing
 
