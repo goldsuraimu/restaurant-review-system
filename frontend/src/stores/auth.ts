@@ -163,13 +163,25 @@ export const useAuthStore = defineStore(
 
     //取得目前使用者資料
     async function fetchCurrentUser() {
-      // 已登出 or 正在登出，不撈
+      // 僅在尚未確認登入狀態時執行
       if (authStatus.value !== 'UNAUTHENTICATED') return;
 
       const result = await fetchCurrentUserApi();
 
       if (!result.ok) {
-        logout();
+        const error = result.error;
+
+        // 只有確認沒有有效登入狀態才維持未登入
+        if (
+          error.type === 'RESPONSE_ERROR' &&
+          error.status === 401
+        ) {
+          authUser.value = null;
+          authStatus.value = 'UNAUTHENTICATED';
+          return;
+        }
+
+        // 網路錯誤、伺服器錯誤等，不視為登出
         return;
       }
 
