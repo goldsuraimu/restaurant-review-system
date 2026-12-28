@@ -87,7 +87,7 @@ flowchart LR
 
     Proxy --> Backend
     Backend --> DB
-    Backend --> Cloudinary
+    Frontend --> Cloudinary
 ```
 
 ## Local Development
