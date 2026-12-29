@@ -37,7 +37,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
+import { ref, reactive, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia'
 
@@ -46,6 +46,8 @@ import { useAuthStore } from '@/stores/auth';
 import { mapLoginErrorToFields } from '@/api/error/field/login-error.mapper';
 import { handleAppError } from '@/api/error/handlers/app-error.handler'
 import { isReasonFailure } from '@/utils/type-guards'
+
+import { useGuestAuthRedirect } from '@/composables/auth/useGuestAuthRedirect';
 
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 
@@ -59,12 +61,19 @@ const { login } = authStore;
 const router = useRouter();
 const route = useRoute();
 
+const { checkAuth } = useGuestAuthRedirect();
+
 const email = ref<string>('')
 const password = ref<string>('');
 const spinnerText = ref<string>('登入中...')
 
 const fieldErrors = reactive<Record<string, string>>({});
 
+
+// 進入頁面時確認登入狀態
+onMounted(async () => {
+  await checkAuth();
+});
 
 async function handleSubmit() {
   const payload: LoginRequest = {

@@ -168,7 +168,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, reactive } from 'vue';
+import { ref, computed, watch, reactive, onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRouter, useRoute } from 'vue-router';
 import { toast } from 'vue3-toastify';
@@ -180,6 +180,8 @@ import { getFieldError } from '@/utils/form'
 import { handleAppError } from '@/api/error/handlers/app-error.handler'
 import { isReasonFailure } from '@/utils/type-guards'
 
+import { useGuestAuthRedirect } from '@/composables/auth/useGuestAuthRedirect';
+
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 
 import type { RegisterRequest, RegisterFormState } from '@/types/auth';
@@ -189,6 +191,8 @@ const route = useRoute();
 const authStore = useAuthStore()
 const { isRegistering } = storeToRefs(authStore);
 const { register, login } = authStore;
+
+const { checkAuth } = useGuestAuthRedirect();
 
 // #region 表單欄位狀態
 const username = ref<string>('')
@@ -336,6 +340,10 @@ watch(email, () => { if (fieldErrors.email) delete fieldErrors.email })
 watch(password, () => { if (fieldErrors.password) delete fieldErrors.password })
 // #endregion
 
+// 進入頁面時確認登入狀態
+onMounted(async () => {
+  await checkAuth();
+});
 
 // #region 提交表單
 async function handleSubmit() {
